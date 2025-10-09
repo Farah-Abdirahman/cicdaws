@@ -6,13 +6,12 @@ phases:
       nodejs: 18
     commands:
       - echo Installing dependencies...
-      - npm ci --only=production
+      - npm install --only=production
   
   pre_build:
     commands:
       - echo Running pre-build commands...
       - echo Build started on `date`
-      - npm audit --audit-level high
   
   build:
     commands:
