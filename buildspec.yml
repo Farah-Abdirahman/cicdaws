@@ -1,0 +1,39 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      - echo Installing dependencies...
+      - npm ci --only=production
+  
+  pre_build:
+    commands:
+      - echo Running pre-build commands...
+      - echo Build started on `date`
+      - npm audit --audit-level high
+  
+  build:
+    commands:
+      - echo Build phase started on `date`
+      - echo Checking application syntax...
+      - node -c app.js
+  
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - echo Cleaning up...
+      - rm -rf node_modules/.cache
+
+cache:
+  paths:
+    - 'node_modules/**/*'
+
+artifacts:
+  files:
+    - app.js
+    - package.json
+    - index.html
+    - .ebextensions/**/*
+  name: nodejs-app-$(date +%Y-%m-%d)
